@@ -151,6 +151,7 @@ default_nmi_handler:
 ; more complex monitor commands (having more input/output logic than these below)
 
 include 'monitor_call.asm'
+include 'monitor_copy.asm'
 include 'monitor_hexdump.asm'
 include 'monitor_hexedit.asm'
 include 'monitor_in.asm'
@@ -235,7 +236,7 @@ monitor_command_table:
 	; o
 	dw monitor_out
 	; p
-	dw monitor_unknown_command
+	dw monitor_copy
 	; q
 	dw monitor_unknown_command
 	; r
@@ -272,6 +273,7 @@ str_menu:
 	dm "l: load data\r\n"
 	dm "m: show menu\r\n"
 	dm "o: write byte to port (OUT)\r\n"
+	dm "p: copy memory\r\n"
 	dm "r: reset system\r\n"
 	dm "s: save data\r\n"
 	dm "v: set default RST/NMI handlers\r\n"

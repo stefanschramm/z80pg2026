@@ -1,6 +1,6 @@
-OFFSET: equ 0x0000
+; OFFSET: equ 0x0000
 ; For development when executing monitor in RAM:
-; OFFSET: equ 0x8000
+OFFSET: equ 0x8000
 
 RST_VECTORS: equ 0xf800
 
@@ -77,6 +77,14 @@ init_uart:
 	; 8 bits, 1 stop bit, no parity (and clear DLAB)
 	ld a, 0x03
 	out (UART_LCR), a
+	; enable FIFO
+	ld a, 0x01
+	out (UART_FCR), a
+	; enable RTS (for senders that expect RTS/CTS flow control; but don't actually use flow control)
+	ld a, 0x02
+	; Optional: Enable real Autoflow Control (RTC/CTS)
+	; ld a, 0x22
+	out (UART_MCR), a
 
 	; blink OUT1 / OUT2
 	; off
@@ -87,12 +95,14 @@ init_uart:
 	ld b, 0x60
 	call pause
 	; on
+	in a, (UART_MCR)
 	and 11110011b
 	out (UART_MCR), a
 	ld c, 0
 	ld b, 0x60
 	call pause
 	; off
+	in a, (UART_MCR)
 	or 00001100b
 	out (UART_MCR), a
 

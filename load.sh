@@ -7,6 +7,8 @@ destination="$2"
 call="$3"
 pause=0.1
 long_pause=3
+# pause=0
+# long_pause=0
 
 if [ -z "$destination" ] ; then
 	echo "Usage: $0 filename destination"

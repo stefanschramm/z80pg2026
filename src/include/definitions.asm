@@ -16,9 +16,9 @@ UART_DLM:  equ UART_BASE + 0x01
 RAMBEG: equ 0x8000
 RAMEND: equ 0xffff
 
-os_jumptable:    equ 0x0040
+; os_jumptable:    equ 0x0040
 ; For development when executing monitor in RAM:
-; os_jumptable:  equ 0x8040
+os_jumptable:  equ 0x8040
 os_putc:         equ os_jumptable + 3 * 0
 os_getc:         equ os_jumptable + 3 * 1
 os_getc_noblock: equ os_jumptable + 3 * 2
